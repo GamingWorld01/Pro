@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Ultimate Reel Studio MAX</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+    margin: 0;
+    background: #000;
+    color: white;
+    font-family: Arial;
+    text-align: center;
+}
+
+h1 { color: cyan; }
+
+video {
+    width: 95%;
+    border-radius: 10px;
+}
+
+.controls input, select, button {
+    padding: 8px;
+    margin: 5px;
+}
+
+/* Overlay */
+.overlay {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 32px;
+    font-weight: bold;
+}
+
+/* Container */
+.box { position: relative; }
+
+/* Animations */
+.fade { animation: fade 2s infinite; }
+@keyframes fade {
+0%{opacity:1;}50%{opacity:0.3;}100%{opacity:1;}
+}
+
+.zoom { animation: zoom 2s infinite; }
+@keyframes zoom {
+0%{transform:translate(-50%,-50%) scale(1);}
+50%{transform:translate(-50%,-50%) scale(1.2);}
+100%{transform:translate(-50%,-50%) scale(1);}
+}
+</style>
+</head>
+
+<body>
+
+<h1>🔥 Ultimate Reel Studio MAX</h1>
+
+<!-- DOWNLOAD -->
+<h3>📥 Reel Download</h3>
+<input type="text" id="link" placeholder="Paste Reel Link">
+<button onclick="download()">Download</button>
+
+<!-- VIDEO -->
+<div class="controls">
+<input type="file" id="upload"><br>
+
+<input type="text" id="text" placeholder="Enter text"><br>
+
+<select id="color">
+<option value="white">White</option>
+<option value="red">Red</option>
+<option value="yellow">Yellow</option>
+<option value="cyan">Cyan</option>
+</select>
+
+<select id="filter">
+<option value="none">No Filter</option>
+<option value="contrast">Contrast</option>
+<option value="dark">Dark</option>
+</select>
+
+<select id="anim">
+<option value="none">None</option>
+<option value="fade">Fade</option>
+<option value="zoom">Zoom</option>
+</select>
+
+<br>
+<button onclick="applyBasic()">Apply Effects</button>
+</div>
+
+<!-- MUSIC -->
+<h3>🎵 Music</h3>
+<input type="file" id="musicUpload"><br>
+
+<select id="vibe">
+<option value="normal">Normal</option>
+<option value="hype">Hype 🔥</option>
+<option value="sad">Sad 😢</option>
+<option value="pro">Pro 🎮</option>
+</select>
+
+<button onclick="applyVibe()">Apply Vibe</button>
+
+<!-- TEMPLATES -->
+<h3>🔥 Templates</h3>
+<button onclick="t1()">Headshot</button>
+<button onclick="t2()">Secret</button>
+<button onclick="t3()">Noob→Pro</button>
+<button onclick="t4()">Insane</button>
+<button onclick="t5()">Danger</button>
+
+<div class="box">
+<video id="video" controls></video>
+<div class="overlay" id="overlay"></div>
+</div>
+
+<script>
+const video = document.getElementById("video");
+const overlay = document.getElementById("overlay");
+const music = new Audio();
+
+// Upload video
+document.getElementById("upload").onchange = e => {
+    video.src = URL.createObjectURL(e.target.files[0]);
+};
+
+// Apply effects
+function applyBasic(){
+    overlay.innerText = document.getElementById("text").value;
+    overlay.style.color = document.getElementById("color").value;
+
+    video.style.filter = "";
+    let f = document.getElementById("filter").value;
+    if(f==="contrast") video.style.filter="contrast(150%)";
+    if(f==="dark") video.style.filter="brightness(60%)";
+
+    overlay.className="overlay";
+    let a = document.getElementById("anim").value;
+    if(a!=="none") overlay.classList.add(a);
+}
+
+// Templates
+function t1(){overlay.innerText="ONE TAP 🔥";overlay.style.color="red";}
+function t2(){overlay.innerText="SECRET 😳";overlay.style.color="yellow";}
+function t3(){overlay.innerText="NOOB → PRO ⚡";overlay.style.color="white";}
+function t4(){overlay.innerText="INSANE 🔥";overlay.style.color="cyan";}
+function t5(){overlay.innerText="DANGER ⚠️";overlay.style.color="orange";}
+
+// MUSIC FIX (iPhone working)
+document.getElementById("musicUpload").onchange = function(e) {
+    music.src = URL.createObjectURL(e.target.files[0]);
+
+    // play after user tap
+    document.body.addEventListener("click", function() {
+        music.play();
+    }, { once: true });
+};
+
+// Vibe
+function applyVibe(){
+    let v=document.getElementById("vibe").value;
+    if(v==="hype"){video.style.filter="contrast(170%)";}
+    if(v==="sad"){video.style.filter="brightness(70%)";}
+    if(v==="pro"){video.style.filter="contrast(150%)";}
+}
+
+// Download reel
+function download(){
+    let link=document.getElementById("link").value;
+    if(link){
+        window.open("https://snapinsta.app/?url="+link);
+    } else {
+        alert("Paste link first!");
+    }
+}
+</script>
+
+</body>
+</html>
